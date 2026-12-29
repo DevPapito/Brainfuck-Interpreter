@@ -1,4 +1,4 @@
-MAKEFLAGS	:=	--silence
+MAKEFLAGS	:=	--silent
 NAME		:=	brainfuck
 GCC			:=	gcc
 CFLAG		:= -Wall -Wextra -Werror
@@ -6,13 +6,17 @@ DEBUG		:= -g
 
 SRC			:=	src
 INCLUDE		:=	include
+PARSE		:=	parse
+UTIL		:=	utils
 
-SRCS		:=	$(SRC)/main.c
+SRCS		:=	$(SRC)/main.c \
+				$(SRC)/$(PARSE)/parse.c \
+				$(SRC)/$(UTIL)/utils.c \
 
 all: $(NAME)
 	
 $(NAME): $(SRCS)
-	$(GCC) $(CFLAG) $(DEBUG) $(SRCS) -o $(NAME)
+	$(GCC) $(CFLAG) $(DEBUG) -I$(INCLUDE) $(SRCS) -o $(NAME)
 
 fclean:
 	rm -rf $(NAME)
