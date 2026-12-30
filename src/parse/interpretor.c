@@ -1,7 +1,4 @@
-#include <unistd.h>
-#include <stdio.h>
-
-#define MEMORY_SIZE 4096
+#include "bf.h"
 
 static void init_stack(unsigned char *stack)
 {
@@ -38,27 +35,20 @@ static int bracket_analizery(char *word)
 	return (0);
 }
 
-int main(int argc, char **argv)
+void	interpretor(t_config *config, char *word)
 {
 	unsigned char stack[MEMORY_SIZE];
 	int indices[MEMORY_SIZE]; // Adaptar para uso de alocacao dinamica low-level futuramente
 	int	pointer;
 	int	i;
-	char *word;
 	int balance;
 	int save_index;
 
 	init_stack(stack);
-	word = argv[1];
-	if (argc != 2)
-	{
-		printf("Argument error: Just valid one argument\n");
-		return (1);
-	}
 	if (bracket_analizery(word))
 	{
 		printf("Syntax error: Unclosed bracket\n");
-		return (1);
+		exit(1);
 	}
 	pointer = 0;
 	i = 0;
@@ -67,23 +57,40 @@ int main(int argc, char **argv)
 	while (word[i])
 	{
 		if (word[i] == '+')
+		{
+			config->count_op++;
 			stack[pointer]++;
+		}
 		else if (word[i] == '-')
+		{
+			config->count_op++;
 			stack[pointer]--;
+		}
 		else if (word[i] == '>')
+		{
+			config->count_op++;
 			pointer++;
+		}
 		else if (word[i] == '<')
+		{
+			config->count_op++;
 			pointer--;
+		}
 		else if (word[i] == '.')
+		{
+			config->count_op++;
 			ft_putchar_fd(stack[pointer], STDOUT_FILENO);
+		}
 		if (word[i] == '[' && stack[pointer] > 0)
 		{
+			config->count_op++;
 			save_index = i - 1;
 			balance++;
 			indices[balance - 1] = save_index;
         }
 		else if (word[i] == '[')
 		{
+			config->count_op++;
 			while (word[i] && word[i] != ']')
 				i++;
 		}
@@ -95,5 +102,5 @@ int main(int argc, char **argv)
         }
 		i++;
 	}
-	return (0);
+	config->count_op++;
 }

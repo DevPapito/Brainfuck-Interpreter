@@ -11,6 +11,7 @@ UTIL		:=	utils
 
 SRCS		:=	$(SRC)/main.c \
 				$(SRC)/$(PARSE)/parse.c \
+				$(SRC)/$(PARSE)/interpretor.c \
 				$(SRC)/$(UTIL)/utils.c \
 
 all: $(NAME)

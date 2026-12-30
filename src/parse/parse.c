@@ -1,4 +1,15 @@
+#include <fcntl.h>
 #include "bf.h"
+
+static int open_file_bf(char *name)
+{	
+	int fd;
+
+	fd = open(name, O_RDWR);
+	if (fd == FAIL)
+		return (0);
+	return (fd);
+}
 
 static int is_flag(char *str, char **flags)
 {
@@ -37,8 +48,10 @@ static int find_flag_help(char **argv)
 char*	parse(t_config *config, int argc, char **argv)
 {
 	char *flags[] = {"debug", "newline", "countOps"};
+	static char buffer[BUFFER_SIZE];
 	char	*name_file;
 	int i;
+	int fd;
 
 	i = 1;
 	if (find_flag_help(argv))
@@ -74,14 +87,20 @@ char*	parse(t_config *config, int argc, char **argv)
 		}
 		i++;
 	}
+	if (config->count_bf > 1)
+	{
+		printf("Error: is no possible execute multiples .bf files\n");
+		exit(1);
+	}
 
-	// sintatica e semantica	
-	// interpretador brainfuck
-	// realizar abertura do arquivo .bf apontado
-	// realizar leitura em base do buffer_memory
-	// verificar se a mais de um .bf passado, se sim retornar erro
-	// carregar toda a leitura dentro do buffer salvo
-	// iniciar o interpretador brainfuck extersno
-	(void)name_file;
-	return (NULL);
+	fd = open_file_bf(name_file);
+	if (!fd)
+	{
+		printf("Error: file ");	
+		printf(name_file);	
+		printf(" no permitted rules or no exist!\n");	
+		exit(1);
+	}
+	read(fd, buffer, BUFFER_SIZE);
+	return (buffer);
 }
