@@ -22,6 +22,7 @@ typedef struct s_config
 }	t_config;
 
 void	interpretor(t_config *config, char *word);
+void	print_memory(const void *addr, size_t size);
 char	*parse(t_config *config, int argc, char **argv);
 int	ft_strchr(char *str, char c);
 int	ft_strlen(char *str);

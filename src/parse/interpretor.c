@@ -103,4 +103,10 @@ void	interpretor(t_config *config, char *word)
 		i++;
 	}
 	config->count_op++;
+	if (config->newline)
+		printf("\n");
+	if (config->countOps)
+		printf("Finished %d instructions\n", config->count_op);
+	if (config->debug)
+		print_memory(stack, MEMORY_SIZE);
 }

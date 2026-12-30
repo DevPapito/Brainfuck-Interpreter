@@ -6,6 +6,7 @@ DEBUG		:= -g
 
 SRC			:=	src
 INCLUDE		:=	include
+XXD			:=	xxd
 PARSE		:=	parse
 UTIL		:=	utils
 
@@ -13,6 +14,7 @@ SRCS		:=	$(SRC)/main.c \
 				$(SRC)/$(PARSE)/parse.c \
 				$(SRC)/$(PARSE)/interpretor.c \
 				$(SRC)/$(UTIL)/utils.c \
+				$(SRC)/$(XXD)/print_memory.c
 
 all: $(NAME)
 	

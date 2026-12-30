@@ -23,11 +23,5 @@ int main(int argc, char **argv)
 	init_config(&config);
 	bf_text = parse(&config, argc, argv);
 	interpretor(&config, bf_text);	
-	if (config.newline)
-		printf("\n");
-	if (config.countOps)
-		printf("Finished %d instructions\n", config.count_op);
-	if (config.debug)
-		printf("Print memory her\n");
 	return (0);
 }
